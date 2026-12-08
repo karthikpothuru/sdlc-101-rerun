@@ -1,0 +1,5 @@
+# File-based observability
+
+Write an execution event at start, phase transitions, approval decisions, observed errors, tool intents/outcomes and completion. Include execution and Jira IDs, session ID when visible, UTC start/end, role, phase, status and relevant artifact references. Record tools and redacted commands, approved scope, access/modification paths, exit code or tool result, report data and current-revision identity. Use actual records only. Mark unavailable fields explicitly.
+
+Keep append-only event history. Distinguish tool intent from outcome so resume can identify uncertain side effects. Write concise decisions and citations. Exclude credentials, sensitive payloads, unrelated filenames and hidden model reasoning. Redact before writing. Use [templates](../templates/README.md) and project retention policy. Logs are local, manually produced by the agent, and can be incomplete after interruption. Markdown cannot guarantee event capture or tamper resistance. Enterprise audit and enforcement need independently configured controls.
