@@ -19,14 +19,25 @@ class ProductController {
     ResponseEntity<?> list(
             @RequestHeader(name = "X-Catalog-Role", required = false) String role,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(required = false) String status) {
         if (!"reader".equals(role)) {
             return ResponseEntity.status(403).body(Map.of("error", "FORBIDDEN"));
         }
         if (page < 0 || size < 1 || size > 100) {
             return invalidRequest();
         }
-        return ResponseEntity.ok(catalog.list(page, size));
+        ProductCatalog.Status statusFilter = null;
+        if (status != null) {
+            if ("ACTIVE".equals(status)) {
+                statusFilter = ProductCatalog.Status.ACTIVE;
+            } else if ("DISCONTINUED".equals(status)) {
+                statusFilter = ProductCatalog.Status.DISCONTINUED;
+            } else {
+                return invalidRequest();
+            }
+        }
+        return ResponseEntity.ok(catalog.list(page, size, statusFilter));
     }
 
     private ResponseEntity<Map<String, String>> invalidRequest() {

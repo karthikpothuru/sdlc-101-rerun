@@ -11,13 +11,16 @@ class ProductCatalog {
             new Product(20, "Lamp", Status.DISCONTINUED),
             new Product(10, "Chair", Status.ACTIVE));
 
-    ProductPage list(int page, int size) {
-        var items = products.stream()
+    ProductPage list(int page, int size, Status status) {
+        var filteredProducts = products.stream()
+                .filter(product -> status == null || product.status() == status)
                 .sorted(Comparator.comparingInt(Product::id))
+                .toList();
+        var items = filteredProducts.stream()
                 .skip((long) page * size)
                 .limit(size)
                 .toList();
-        return new ProductPage(items, page, size, products.size());
+        return new ProductPage(items, page, size, filteredProducts.size());
     }
 
     enum Status { ACTIVE, DISCONTINUED }
